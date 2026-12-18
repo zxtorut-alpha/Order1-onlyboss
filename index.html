@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>1Nonly | ZxTORUT SECURITY</title>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -16,34 +16,34 @@
             --text-muted: #888888;
             --brd: rgba(255, 255, 255, 0.1);
             --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; outline: none; }
 
         body {
             background-color: var(--bg-deep); color: var(--text-main);
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 30%, rgba(255, 30, 39, 0.15) 0%, transparent 60%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 100% 100%, 30px 30px, 30px 30px;
-            display: flex; flex-direction: column; align-items: center; 
-            min-height: 100vh; min-height: 100dvh; 
-            overflow-y: auto; /* KEYBOARD FIX: Allow scrolling if needed */
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; min-height: 100dvh;
+            overflow-y: auto;
         }
 
-        /* --- Full Screen Container --- */
+        /* Full Screen Container */
         .fullscreen-wrapper {
-            width: 100%; flex: 1; /* Pushes footer down naturally */
+            width: 100%; flex: 1;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             padding: 40px 20px; z-index: 10;
-            
             opacity: 0; transform: scale(0.95) translateY(30px);
             animation: splashIn 0.8s var(--ios-spring) forwards;
         }
         @keyframes splashIn { to { opacity: 1; transform: scale(1) translateY(0); } }
 
-        /* --- Bigger Logo --- */
+        /* Logo */
         .logo-box {
             width: 90px; height: 90px; border-radius: 22px; overflow: hidden;
             border: 2px solid var(--primary-red); margin-bottom: 25px;
@@ -54,16 +54,16 @@
 
         .brand-title { font-family: 'Oswald', sans-serif; font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px;}
         .brand-title span { color: var(--primary-red); }
-        
-        .subtitle { 
-            color: var(--text-muted); font-size: 0.95rem; margin-bottom: 50px; 
-            line-height: 1.6; text-align: center; max-width: 350px; 
+
+        .subtitle {
+            color: var(--text-muted); font-size: 0.95rem; margin-bottom: 50px;
+            line-height: 1.6; text-align: center; max-width: 350px;
         }
 
-        /* --- Input Area --- */
+        /* Input Area */
         .input-container { width: 100%; max-width: 350px; position: relative; margin-bottom: 25px; }
         .input-container i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.2rem; }
-        
+
         .access-input {
             width: 100%; background: rgba(20, 20, 20, 0.8); border: 2px solid #222;
             padding: 20px 20px 20px 55px; border-radius: 18px;
@@ -73,7 +73,7 @@
         .access-input:focus { border-color: var(--primary-red); background: #0a0a0a; box-shadow: 0 0 20px rgba(255, 30, 39, 0.2); }
         .access-input::placeholder { text-transform: none; letter-spacing: normal; font-weight: 600; color: #444; }
 
-        /* --- Action Button --- */
+        /* Action Button */
         .btn-enter {
             width: 100%; max-width: 350px; background: var(--primary-red); color: #fff;
             border: none; padding: 20px; border-radius: 18px;
@@ -83,30 +83,101 @@
             box-shadow: 0 10px 25px rgba(255, 30, 39, 0.4);
         }
         .btn-enter:active { transform: scale(0.96); filter: brightness(0.8); }
-        
+
         .loading-spinner { display: none; width: 22px; height: 22px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* Toast */
-        #toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; padding: 14px 30px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; display: none; z-index: 2000; text-transform: uppercase; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        #toast {
+            position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+            background: #fff; color: #000; padding: 14px 30px; border-radius: 50px;
+            font-weight: 800; font-size: 0.9rem; z-index: 2000; text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.95);
+            transition: all 0.4s var(--ios-spring);
+        }
+        #toast.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
-        /* KEYBOARD FIX: Footer setup */
-        .footer-branding { 
-            position: relative; padding-bottom: 25px; 
-            font-size: 0.75rem; color: #444; font-weight: 700; 
+        /* Support Modal */
+        .support-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000; opacity: 0; visibility: hidden;
+            transition: opacity 0.4s var(--ios-spring);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .support-modal-overlay.show { opacity: 1; visibility: visible; }
+
+        .support-modal {
+            background: #1c1c1e; border-radius: 20px; padding: 25px; max-width: 400px; width: 100%;
+            text-align: center; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .support-modal h2 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: var(--primary-red); margin-bottom: 15px; }
+        .support-modal h3 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: #fff; margin-bottom: 15px; }
+        .support-modal p { color: #888; font-size: 0.9rem; margin-bottom: 15px; }
+        .support-modal a { color: var(--primary-red); font-weight: 700; text-decoration: none; }
+        .support-btn {
+            background: var(--primary-red); color: #fff; border: none; padding: 12px 25px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px;
+            transition: 0.2s;
+        }
+        .support-btn:active { transform: scale(0.96); }
+
+        .close-support {
+            background: transparent; color: #888; border: 1px solid #444; padding: 10px;
+            border-radius: 8px; cursor: pointer; margin-top: 10px; font-size: 0.9rem;
+            transition: all 0.2s var(--ios-spring);
+        }
+        .close-support:hover { background: #222; color: #fff; border-color: #333; }
+
+        /* Footer */
+        .footer-branding {
+            position: relative; padding-bottom: 25px;
+            font-size: 0.75rem; color: #444; font-weight: 700;
             text-transform: uppercase; letter-spacing: 2px; text-align: center; width: 100%;
         }
 
-        /* KEYBOARD FIX: Hide footer when keyboard is open (screen height is small) */
         @media (max-height: 600px) {
             .footer-branding { display: none; }
             .fullscreen-wrapper { padding-top: 20px; }
         }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 4000; opacity: 0; visibility: hidden;
+            transition: opacity 0.3s var(--ios-spring);
+        }
+        .loading-overlay.show { opacity: 1; visibility: visible; }
+        .loading-spinner-large {
+            width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--primary-red); border-radius: 50%; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
+    <div id="toast">Message</div>
 
-    <div id="toast">Error Message</div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content" style="text-align: center; color: #fff;">
+            <div class="loading-spinner-large"></div>
+            <p style="margin-top: 15px; font-size: 1rem;">Loading...</p>
+        </div>
+    </div>
+
+    <div class="support-modal-overlay" id="supportModal">
+        <div class="support-modal">
+            <h2>Need Support?</h2>
+            <p>Email: <a href="mailto:zxtorut@gmail.com">zxtorut@gmail.com</a></p>
+            <p>Technical support and feature requests.</p>
+            <button class="support-btn" onclick="window.location='mailto:zxtorut@gmail.com?subject=Support%20Request'">Email Support</button>
+            <div class="close-support" onclick="closeSupport()">Close</div>
+        </div>
+    </div>
 
     <div class="fullscreen-wrapper">
         <div class="logo-box">
@@ -117,13 +188,15 @@
 
         <div class="input-container">
             <i class="fa-solid fa-lock"></i>
-            <input type="text" id="accessCode" class="access-input" placeholder="ACCESS CODE" autocomplete="off">
+            <input type="text" id="accessCode" class="access-input" placeholder="ACCESS CODE" autocomplete="off" maxlength="20">
         </div>
 
         <button class="btn-enter" id="loginBtn">
             <span id="btnText">Verify & Unlock</span>
             <div class="loading-spinner" id="spinner"></div>
         </button>
+
+        <button id="supportBtn" style="margin-top: 25px; background: transparent; border: 1px solid #444; color: #888; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: 700;">Need Support?</button>
     </div>
 
     <div class="footer-branding">ZxTORUT MASTER &copy; 2026</div>
@@ -132,31 +205,71 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
+        // Firebase Configuration - Main site (zxtorut-e project)
         const firebaseConfig = {
-            apiKey: "AIzaSyBUyUhse0_qoIW9vn0HNClUW92PNmCpjoc",
-            authDomain: "nonly-cb160.firebaseapp.com",
-            projectId: "nonly-cb160",
-            storageBucket: "nonly-cb160.firebasestorage.app",
-            messagingSenderId: "49260369408",
-            appId: "1:49260369408:web:8546954b43d72dcf742ae5"
+            apiKey: "AIzaSyBvqJ7cnMj3QGNMrkPxkIcASTArTalF33w",
+            authDomain: "zxtorut-e.firebaseapp.com",
+            projectId: "zxtorut-e",
+            storageBucket: "zxtorut-e.firebasestorage.app",
+            messagingSenderId: "913962754970",
+            appId: "1:913962754970:web:ce2a90972d6cf459f0d023"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db = null;
+        let initializationFailed = false;
 
-        if (sessionStorage.getItem("1nonly_auth") === "true") {
-            window.location.href = "home.html"; 
+        // Initialize Firebase
+        function initFirebase() {
+            if (initializationFailed) return false;
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                console.log("Firebase initialized successfully");
+                return true;
+            } catch (e) {
+                console.error("Firebase initialization failed:", e);
+                initializationFailed = true;
+                return false;
+            }
         }
 
+        // Check authentication status
+        if (sessionStorage.getItem("1nonly_auth") === "true") {
+            window.location.href = "home.html";
+        }
+
+        // DOM Elements
         const loginBtn = document.getElementById('loginBtn');
         const accessInput = document.getElementById('accessCode');
         const btnText = document.getElementById('btnText');
         const spinner = document.getElementById('spinner');
+        const toast = document.getElementById('toast');
+        const supportModal = document.getElementById('supportModal');
 
+        let toastTimeout;
+
+        // Show toast message
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Reset button state
+        function resetBtn() {
+            btnText.style.display = "block";
+            spinner.style.display = "none";
+            loginBtn.style.pointerEvents = "auto";
+        }
+
+        // Login handler
         loginBtn.addEventListener('click', async () => {
-            const code = accessInput.value.trim().toUpperCase(); 
-            
-            accessInput.blur(); 
+            const code = accessInput.value.trim().toUpperCase();
+
+            accessInput.blur();
 
             if (!code) { showToast("ENTER AN ACCESS CODE!"); return; }
 
@@ -164,19 +277,25 @@
             spinner.style.display = "block";
             loginBtn.style.pointerEvents = "none";
 
+            if (!initFirebase()) {
+                showToast("DATABASE CONNECTION FAILED!");
+                resetBtn();
+                return;
+            }
+
             try {
                 const docRef = doc(db, "settings", "access");
                 const docSnap = await getDoc(docRef);
 
                 if (docSnap.exists()) {
                     const realCode = docSnap.data().code.toUpperCase();
-                    
+
                     if (code === realCode) {
                         showToast("ACCESS GRANTED");
-                        sessionStorage.setItem("1nonly_auth", "true"); 
-                        
+                        sessionStorage.setItem("1nonly_auth", "true");
+
                         setTimeout(() => {
-                            window.location.href = "home.html"; 
+                            window.location.href = "home.html";
                         }, 1000);
                     } else {
                         showToast("INVALID ACCESS CODE");
@@ -193,6 +312,7 @@
             }
         });
 
+        // Enter key handler
         accessInput.addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 event.preventDefault();
@@ -200,20 +320,16 @@
             }
         });
 
-        function resetBtn() {
-            btnText.style.display = "block";
-            spinner.style.display = "none";
-            loginBtn.style.pointerEvents = "auto";
+        // Support button handlers
+        function closeSupport() {
+            supportModal.classList.remove('show');
         }
 
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            toast.innerText = msg;
-            toast.style.display = 'block';
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => { toast.style.display = 'none'; }, 2500);
-        }
+        document.getElementById('supportBtn')?.addEventListener('click', () => {
+            supportModal.classList.add('show');
+        });
+
+        document.getElementById('supportModal')?.querySelector('.close-support')?.addEventListener('click', closeSupport);
     </script>
 </body>
 </html>
