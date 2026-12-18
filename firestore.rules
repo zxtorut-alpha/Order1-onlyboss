@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Access codes collection - readable by anyone (for access code verification)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Sensitivities collection - main data collection
+    match /sensitivities/{document=**} {
+      // Allow read access for all users (protected by access code check in app)
+      allow read: if true;
+
+      // Allow write access (admin panel doesn't require auth login)
+      allow write: if true;
+    }
+
+    // Legacy access collection (if exists)
+    match /access/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
